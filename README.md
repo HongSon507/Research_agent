@@ -1,130 +1,171 @@
 # Rexcel – Research Project Management Platform
 
-**Rexcel** là nền tảng quản lý toàn bộ vòng đời đề tài nghiên cứu khoa học trong trường đại học, tích hợp **Research Portfolio Intelligence Agent** (AI Agent) giúp Research Office theo dõi danh mục dự án, phát hiện rủi ro và soạn bản nháp báo cáo.
+[![License: MIT](https://img.shields.io/badge/License-MIT-6B4FD8.svg)](LICENSE)
+[![Phase](https://img.shields.io/badge/Release-Phase%201%20%C2%B7%20MVP-1D6B43.svg)](docs/PRD.md)
 
-Repo này chứa **mockup UI tương tác cho Phase 1 (MVP)** dùng để trình bày đề tài. Toàn bộ dữ liệu là dữ liệu mẫu, chưa có backend thật.
+**Rexcel** là nền tảng quản lý tập trung toàn bộ vòng đời đề tài nghiên cứu khoa học trong trường đại học — từ khâu khởi tạo đề xuất, xét duyệt, giải ngân ngân sách, theo dõi milestone, ghi nhận công bố khoa học đến nghiệm thu đóng đề tài.
 
----
+Bên cạnh quản trị vòng đời dự án, Rexcel tích hợp:
+- **Research Portfolio Intelligence Agent (AI Agent):** Hỗ trợ **Research Office** và **Ban Giám hiệu / Lãnh đạo trường** truy vấn danh mục nhiều đề tài bằng ngôn ngữ tự nhiên, phát hiện sớm rủi ro trễ hạn và tạo bản nháp báo cáo định kỳ.
+- **Không gian Matching & Hợp tác Giáo sư Quốc tế:** Cho phép **Giảng viên (PI)** và **Thành viên / Nghiên cứu viên** bật trạng thái **"Đang tìm nhóm"** / **"Đang tuyển thành viên"**, ứng tuyển vào đề tài phù hợp và kết nối đồng hướng dẫn / nộp Joint Grant với các Giáo sư quốc tế.
 
-## Chạy nhanh
-
-Yêu cầu: **Node.js 18.18+** (khuyến nghị Node 20 LTS) và npm.
-
-```bash
-npm install     # lần đầu: tự cài dependency cho thư mục mockup/
-npm run dev     # mở http://localhost:3000
-```
-
-Cả hai lệnh chạy ngay tại **thư mục gốc**. `package.json` ở gốc chỉ là lớp bọc, chuyển lệnh vào `mockup/`.
-
-| Lệnh | Tác dụng |
-|---|---|
-| `npm run dev` | Chạy dev server tại cổng 3000 |
-| `npm run build` | Build bản production |
-| `npm run start` | Chạy bản đã build |
-| `npm run typecheck` | Kiểm tra kiểu TypeScript |
-
-Muốn làm việc trực tiếp trong app thì `cd mockup` rồi dùng các lệnh `npm` như một dự án Next.js bình thường.
+![Rexcel Pipeline Phase 1](docs/flows/rexcel-pipeline-prd.png)
 
 ---
 
-## Dùng thử mockup
+## Lộ trình phát triển sản phẩm
 
-1. Mở `http://localhost:3000`, màn hình đăng nhập hiện ra.
-2. Chọn một **vai trò demo** để vào thẳng không gian làm việc của vai trò đó.
-3. Trong app, dùng **bộ chuyển vai trò** trên thanh bên để xem cùng một dữ liệu dưới góc nhìn vai trò khác.
-
-| Màn hình | Đường dẫn | Ai thấy |
+| Giai đoạn | Trọng tâm | Đối tượng chính |
 |---|---|---|
-| Portfolio Dashboard | `/` | Research Office, Lãnh đạo |
-| AI Assistant | `/ai-assistant` | Research Office, Lãnh đạo |
-| Không gian cá nhân | `/workspace` | PI, Thành viên |
-| Danh sách đề tài | `/projects` | Theo phân quyền |
-| Chi tiết đề tài | `/projects/[id]` | Theo phân quyền |
-| Hàng chờ xét duyệt | `/approvals` | Research Office, Admin |
-| Matching & Quốc tế | `/collaboration` | Mọi vai trò trừ Admin |
-| Quản lý người dùng | `/users` | Admin |
-
-Dữ liệu mẫu nằm ở `mockup/src/mock/data.ts`. Mọi thay đổi khi demo chỉ lưu trong bộ nhớ trình duyệt và mất khi tải lại trang.
+| **Phase 1 · MVP (Research Management)** | Quản lý vòng đời đề tài, danh mục dự án, Portfolio Dashboard, Matching cơ bản và AI Agent | Giảng viên (PI), Thành viên, Research Office, Lãnh đạo trường |
+| **Phase 2 (Research Ecosystem)** | Mở rộng hệ sinh thái cơ hội nghiên cứu, hồ sơ học thuật cá nhân và mạng lưới cộng tác sâu | Sinh viên, Giảng viên, Nghiên cứu viên |
+| **Phase 3 (Research Intelligence)** | Phân tích chuyên sâu trích dẫn quốc tế (Citation Analytics), hợp tác toàn cầu và đánh giá tác động | Research Office, Ban Giám hiệu |
 
 ---
 
-## Cấu trúc thư mục
+## 1. Vòng đời đề tài & Dữ liệu tập trung
+
+Thay vì quản lý phân tán qua email và các tệp Excel/Word rời rạc, mọi đề tài trong Rexcel đi qua quy trình chuẩn hóa gồm **6 giai đoạn** và được ghi nhận đầy đủ vào **Audit Log**:
 
 ```text
-Research_mana/
-├── package.json              # Lớp bọc: npm run dev ở gốc → chạy mockup/
-├── README.md
-├── PROMPT_START.md           # Prompt khởi tạo cho Claude Code
-├── requirements.txt          # Thư viện Python (script xử lý dữ liệu, chưa dùng cho mockup)
-├── .claude/
-│   └── CLAUDE.md             # Hướng dẫn cho AI coding: vai trò, màu sắc, nguyên tắc AI Agent
-├── docs/
-│   ├── PRD.md                # PRD v1.0, nguồn sự thật của dự án
-│   ├── PRD_REXCEL_RESEARCH_PLATFORM.docx
-│   ├── SCREENS.md            # Danh sách màn hình, ánh xạ tới FR trong PRD
-│   └── flows/                # Sơ đồ user flow và pipeline Phase 1
-└── mockup/                   # Ứng dụng Next.js
-    ├── package.json
-    ├── next.config.ts
-    ├── tsconfig.json
-    ├── postcss.config.mjs
-    └── src/
-        ├── app/              # Các trang (App Router)
-        ├── components/       # AppShell, StatusBadge, NativeDialog
-        ├── context/          # RexcelContext: trạng thái dùng chung, vai trò hiện tại
-        ├── lib/              # aiAgentEngine: AI Agent giả lập, trả lời kèm nguồn
-        ├── mock/             # Dữ liệu mẫu: người dùng, đề tài, đối tác quốc tế
-        └── types/            # Kiểu dữ liệu TypeScript
+Draft (Tạo đề tài) ──► Submitted / Under Review (Gửi & xét duyệt) ──► Approved / Rejected (Phê duyệt)
+      ──► In Progress (Thực hiện: Milestone & Giải ngân) ──► Outputs (Deliverables & Công bố) ──► Completed / Closed (Tổng kết & Đóng)
 ```
 
-**Tech stack:** Next.js 15 (App Router), React 19, TypeScript, Tailwind CSS 4, lucide-react, recharts.
+1. **Tạo đề tài (`DRAFT`):** Chủ nhiệm đề tài (PI) nhập thông tin mục tiêu, lĩnh vực, thành viên, dự toán ngân sách, bật nhu cầu tuyển thành viên và lưu bản nháp.
+2. **Gửi & Xét duyệt (`SUBMITTED · UNDER REVIEW`):** Research Office tiếp nhận hồ sơ, kiểm tra đề cương và dự toán, có thể yêu cầu PI bổ sung.
+3. **Phê duyệt (`APPROVED / REJECTED`):** Quyết định phê duyệt triển khai hoặc từ chối kèm lý do lưu vào lịch sử duyệt.
+4. **Thực hiện (`IN PROGRESS`):** Chia nhỏ công việc thành các **Milestones** có người phụ trách và hạn hoàn thành; theo dõi từng đợt **giải ngân ngân sách** và cảnh báo khi thiếu chứng từ/hóa đơn.
+5. **Kết quả đầu ra (`OUTPUTS`):** Quản lý các **Deliverables** cam kết và danh mục **Công bố khoa học** (tên bài báo, tác giả, tạp chí/hội nghị, năm, DOI).
+6. **Tổng kết & Đóng dự án (`COMPLETED / CLOSED`):** PI gửi báo cáo tổng kết; Research Office đối chiếu deliverables đã cam kết để nghiệm thu hoặc yêu cầu bổ sung trước khi đóng dự án.
 
----
+![User Flow Vòng đời đề tài](docs/flows/rexcel-userflow-vongdoi.png)
 
-## Vai trò và vòng đời đề tài
+### Phân quyền theo vai trò (Role-Based Access Control)
 
-| Vai trò | Làm gì |
+| Vai trò | Không gian & Quyền hạn chính |
 |---|---|
-| Faculty / Researcher (PI) | Tạo đề tài, quản lý thành viên, milestone, ngân sách, deliverables, gửi tổng kết |
-| Thành viên dự án | Xem nhiệm vụ được giao, cập nhật tiến độ, tải minh chứng |
-| Research Office | Xét duyệt, theo dõi danh mục, kiểm tra tổng kết, dùng AI Agent |
-| University Leadership | Xem chỉ số tổng quan |
-| Admin | Quản lý tài khoản, phân quyền |
-
-Trạng thái đề tài (PRD 4.2):
-
-`Draft` → `Submitted` → `Under Review` → `Approved` / `Rejected` → `In Progress` → `Completed` / `Closed`
+| **Research Office** | Truy cập **Portfolio Dashboard** toàn trường, **AI Assistant**, **Hàng chờ xét duyệt & nghiệm thu**, giám sát ngân sách và tiến độ tất cả đề tài. |
+| **Lãnh đạo trường** | Truy cập **Portfolio Dashboard** để xem chỉ số chiến lược, hiệu quả giải ngân theo Khoa/Viện và sử dụng **AI Assistant** để hỏi đáp tổng quan. |
+| **Giảng viên / Chủ nhiệm (PI)** | Làm việc tại **Không gian cá nhân (`/workspace`)**: tạo và quản lý đề tài, bật trạng thái **"Đang tuyển thành viên"** / **"Mở hợp tác quốc tế"**, mời ứng viên vào nhóm và gửi đề xuất hợp tác tới Giáo sư nước ngoài. *(Không truy cập Dashboard/AI cấp trường)*. |
+| **Thành viên / Nghiên cứu viên** | Làm việc tại **Không gian cá nhân (`/workspace`)**: bật trạng thái **"Đang tìm nhóm"**, ứng tuyển các đề tài đang mở tuyển trên trang **Matching**, cập nhật tiến độ milestone và tải tài liệu minh chứng. |
+| **Admin** | Quản lý tài khoản người dùng, gán vai trò RBAC và giám sát nhật ký thao tác hệ thống (Audit Log). |
 
 ---
 
-## Nguyên tắc AI Agent thể hiện trên UI
+## 2. Research Portfolio Intelligence Agent (AI Agent)
 
-- Mỗi câu trả lời hiển thị **nguồn** là dự án và bản ghi liên quan, bấm vào được (FR-49).
-- Tách rõ **Sự kiện** đã xảy ra với **Dự đoán / Đánh giá rủi ro** kèm lý do (PRD 6.5).
-- Có trạng thái **"Dữ liệu chưa đủ để kết luận"** (FR-50).
-- Báo cáo do AI tạo là **bản nháp**, cần người duyệt trước khi dùng (FR-48).
-- AI **không** phê duyệt, đổi ngân sách hay đóng dự án (FR-52).
-- Kết quả tôn trọng phân quyền của người hỏi (FR-51).
+AI Agent được thiết kế dành riêng cho **Research Office** và **Lãnh đạo trường** để hỗ trợ ra quyết định dựa trên dữ liệu thật trong hệ thống, tuyệt đối không thay thế con người trong các quyết định phê duyệt.
+
+![User Flow AI Agent](docs/flows/rexcel-userflow-ai.png)
+
+### Quy trình xử lý truy vấn
+`Hỏi bằng ngôn ngữ tự nhiên` ➔ `Xác định loại dữ liệu cần truy vấn` ➔ `Kiểm tra quyền người hỏi (FR-51) & Backend tính chỉ số` ➔ `Trả lời kèm dự án liên quan & nguồn tham chiếu`
+
+### 6 năng lực cốt lõi
+- **Hỏi đáp tự nhiên:** Truy vấn tình hình danh mục dự án theo quý, Khoa/Viện hoặc trạng thái.
+- **Phát hiện quá hạn:** Xác định ngay các đề tài có milestone trễ hạn hoặc chưa nộp báo cáo tiến độ.
+- **Dự án có nguy cơ:** Tổng hợp các đề tài có nguy cơ không hoàn thành đúng hạn và giải thích nguyên nhân từ dữ liệu.
+- **Phân tích ngân sách:** Tính toán tỷ lệ giải ngân trên nhiều dự án và phát hiện các đợt giải ngân thiếu chứng từ.
+- **Tạo bản nháp báo cáo (`FR-48`):** Sinh báo cáo nháp định kỳ có gắn nhãn cảnh báo cần người kiểm duyệt trước khi dùng chính thức.
+- **Báo rõ khi thiếu dữ liệu (`FR-50`):** Khi người dùng hỏi ngoài phạm vi dữ liệu hiện có (ví dụ: dự báo ngân sách 2028 hoặc chỉ số trích dẫn Scopus chưa tích hợp ở Phase 1), Agent trả về trạng thái **"Dữ liệu chưa đủ để kết luận"** thay vì suy đoán.
+
+### 4 nguyên tắc tin cậy AI (`PRD 6.5`)
+1. **Không tự tạo số liệu:** Mọi con số, tỷ lệ phần trăm và số ngày quá hạn đều do logic hệ thống tính toán.
+2. **Luôn có nguồn tham chiếu (`FR-49`):** Mọi câu trả lời đều đính kèm thẻ đề tài liên quan (click để mở chi tiết) và danh sách bản ghi gốc.
+3. **Tách biệt Sự kiện và Dự đoán:** Gắn nhãn trực quan giữa **Sự kiện** (đã xảy ra trong hệ thống) và **Dự đoán / Đánh giá rủi ro** (kèm lý do).
+4. **Người có thẩm quyền quyết định (`FR-52`):** AI không có quyền phê duyệt đề tài, thay đổi ngân sách hay đóng dự án.
 
 ---
 
-## Môi trường Python (tùy chọn)
+## 3. Kết quả nhận được & Kết nối Hợp tác Quốc tế
 
-Mockup UI không cần Python. `requirements.txt` dành cho các script xử lý dữ liệu sau này.
+- **Portfolio Dashboard & Cảnh báo sớm:** Giúp Research Office và Ban Giám hiệu nắm bắt tức thì số lượng đề tài theo trạng thái, tỷ lệ giải ngân và danh sách cảnh báo ưu tiên cao.
+- **Matching Thành viên & Đề tài (`/collaboration`):** Hiển thị trực quan trạng thái **`Đang tìm nhóm`** (kèm chấm tín hiệu hoạt động), kỹ năng chuyên môn, mức độ phù hợp (`% match`) và vị trí các đề tài đang mở tuyển.
+- **Mạng lưới Giáo sư Quốc tế (`/collaboration?tab=professors`):** Kết nối trực tiếp các đề tài trong trường với các Giáo sư từ **MIT CSAIL**, **ETH Zürich**, **University of Oxford**, **NUS**, **The University of Tokyo** và **Sorbonne Université** theo các chương trình đồng tài trợ (*Joint Grant*), đồng hướng dẫn (*Co-supervise*) và trao đổi học giả (*Visiting Scholar*).
+
+---
+
+## 4. Tech Stack & Cấu trúc thư mục
+
+### Tech Stack
+- **Frontend Framework:** Next.js 15 (App Router), React 19, TypeScript
+- **Styling & UI:** Tailwind CSS v4, Lucide Icons, Google Fonts (`Plus Jakarta Sans` & `Inter`), Native HTML `<dialog>` & Container Queries theo chuẩn Modern Web Guidance
+- **Data Visualization:** Recharts (Biểu đồ phân bố đề tài theo Khoa/Viện & Ngân sách giải ngân)
+- **Python Environment (`.venv`):** FastAPI, Pydantic, Pandas, OpenPyXL, python-docx (phục vụ xử lý dữ liệu và kịch bản mở rộng backend)
+
+### Cấu trúc thư mục chính
+```text
+Research_mana/
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                 # Portfolio Dashboard (Research Office & Lãnh đạo)
+│   │   ├── workspace/page.tsx       # Không gian cá nhân & Trạng thái tìm nhóm (PI & Thành viên)
+│   │   ├── collaboration/page.tsx   # Matching đề tài, Thành viên tìm nhóm & Giáo sư quốc tế
+│   │   ├── projects/page.tsx        # Danh sách đề tài & Modal tạo đề tài mới
+│   │   ├── projects/[id]/page.tsx   # Chi tiết đề tài (6 Tabs: Tổng quan, Milestones, Ngân sách...)
+│   │   ├── approvals/page.tsx       # Hàng chờ xét duyệt đề tài & Nghiệm thu tổng kết
+│   │   ├── ai-assistant/page.tsx    # Giao diện Research Portfolio Intelligence Agent
+│   │   └── users/page.tsx           # Quản lý người dùng & Phân quyền RBAC (Admin)
+│   ├── components/
+│   │   ├── layout/AppShell.tsx      # Khung điều hướng theo vai trò & Topbar Role Switcher
+│   │   └── ui/                      # NativeDialog, StatusBadge, AvailabilityBadge, UserAvatar
+│   ├── context/RexcelContext.tsx    # State tương tác toàn cục, RBAC & Audit Log tự động
+│   ├── lib/aiAgentEngine.ts         # Động cơ truy vấn & tính toán số liệu thật cho AI Agent
+│   ├── mock/data.ts                 # Dữ liệu mẫu: 8 đề tài, 11 người dùng, 6 Giáo sư quốc tế
+│   └── types/rexcel.ts              # Định nghĩa TypeScript interfaces
+├── docs/
+│   ├── PRD.md                       # Tài liệu đặc tả yêu cầu sản phẩm (PRD v1.0)
+│   ├── SCREENS.md                   # Danh sách màn hình & ánh xạ Functional Requirements
+│   └── flows/                       # Sơ đồ Pipeline & User Flows
+├── CLAUDE.md                        # Quy chuẩn thiết kế, bảng màu & nguyên tắc hệ thống
+├── requirements.txt                 # Thư viện Python cho môi trường .venv
+└── LICENSE                          # Giấy phép MIT
+```
+
+---
+
+## 5. Hướng dẫn cài đặt & Chạy dự án
+
+### 5.1. Chạy ứng dụng Web Mockup (Next.js)
+
+Yêu cầu: **Node.js >= 18** và `npm`.
+
+```bash
+# 1. Cài đặt các gói thư viện
+npm install
+
+# 2. Khởi chạy server phát triển
+npm run dev
+```
+
+Mở trình duyệt tại địa chỉ **`http://localhost:3000`**. Sử dụng thanh **Chuyển vai trò demo** ở góc trên bên phải để trải nghiệm từng góc nhìn:
+- **Research Office / Lãnh đạo trường:** Xem *Portfolio Dashboard*, *Hàng chờ xét duyệt* và *AI Assistant*.
+- **Giảng viên (PI) / Thành viên:** Xem *Không gian cá nhân*, đổi trạng thái *Đang tìm nhóm / Đang tuyển thành viên* và kết nối trên trang *Matching & Quốc tế*.
+- **Admin:** Quản lý tài khoản và phân quyền tại *Quản lý người dùng*.
+
+Kiểm tra kiểu dữ liệu và bản build production:
+```bash
+npm run typecheck
+npm run build
+```
+
+### 5.2. Kích hoạt môi trường Python (`.venv`)
 
 ```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1      # macOS/Linux: source .venv/bin/activate
+# Windows (PowerShell)
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+```bash
+# macOS / Linux
+source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
 ---
 
-## Tài liệu
+## 6. Giấy phép (License)
 
-- Yêu cầu nghiệp vụ và phi chức năng: [docs/PRD.md](docs/PRD.md)
-- Đặc tả màn hình và luồng AI Assistant: [docs/SCREENS.md](docs/SCREENS.md)
-- Màu sắc, font và quy ước cho AI coding: [.claude/CLAUDE.md](.claude/CLAUDE.md)
-
-**Ngoài phạm vi Phase 1** (PRD mục 10): Student Research Hub, matching sinh viên với giảng viên, citation analytics, tự động phê duyệt bằng AI.
+Dự án được phân phối dưới giấy phép **MIT License**. Xem chi tiết tại tệp [LICENSE](LICENSE).
