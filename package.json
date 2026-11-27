@@ -1,28 +1,12 @@
 {
-  "name": "rexcel-mockup",
-  "version": "0.1.0",
+  "name": "rexcel",
   "private": true,
+  "description": "Root wrapper: chạy mockup UI trong thư mục mockup/ từ thư mục gốc",
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
-    "start": "next start",
-    "typecheck": "tsc --noEmit"
-  },
-  "dependencies": {
-    "clsx": "^2.1.1",
-    "lucide-react": "^0.511.0",
-    "next": "^15.3.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0",
-    "recharts": "^2.15.3",
-    "tailwind-merge": "^3.3.0"
-  },
-  "devDependencies": {
-    "@tailwindcss/postcss": "^4.1.0",
-    "@types/node": "^22.15.0",
-    "@types/react": "^19.1.2",
-    "@types/react-dom": "^19.1.2",
-    "tailwindcss": "^4.1.0",
-    "typescript": "^5.8.3"
+    "postinstall": "npm --prefix mockup install",
+    "dev": "npm --prefix mockup run dev",
+    "build": "npm --prefix mockup run build",
+    "start": "npm --prefix mockup run start",
+    "typecheck": "npm --prefix mockup run typecheck"
   }
 }
