@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -10,6 +11,8 @@ from typing import Any
 ROLES = ("research_office", "pi", "member", "leadership", "admin")
 # Khớp canAccessAiAgent() trong mockup/src/context/RexcelContext.tsx
 AI_AGENT_ROLES = ("research_office", "leadership")
+# Học hàm/học vị đứng trước tên: "PGS.TS. ", "ThS. ", "KS. ", "DS. "...
+_TITLE_PREFIX_RE = re.compile(r"^(?:[A-Za-zĐđ]{1,4}\.)+\s*")
 
 
 class DataError(RuntimeError):
@@ -27,11 +30,14 @@ class Portfolio:
         return next((u for u in self.users if u.get("role") == role and u.get("active")), None)
 
     def person_names(self) -> list[str]:
+        """Họ tên cần che, gồm cả dạng có học hàm ("PGS.TS. Trần Quốc Bảo") và không ("Trần Quốc Bảo")."""
         names = {u["name"] for u in self.users if u.get("name")}
         for p in self.projects:
             if p.get("piName"):
                 names.add(p["piName"])
             names.update(m for m in p.get("members", []) if m)
+        bare = {_TITLE_PREFIX_RE.sub("", n).strip() for n in names}
+        names |= {b for b in bare if len(b.split()) >= 2}
         return sorted(names, key=len, reverse=True)
 
 

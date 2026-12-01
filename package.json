@@ -1,10 +1,12 @@
 {
   "name": "rexcel",
   "private": true,
-  "description": "Root wrapper: chạy mockup UI trong thư mục mockup/ từ thư mục gốc",
+  "description": "Root wrapper: chạy mockup UI (mockup/) và AI agent (agent/) từ thư mục gốc",
   "scripts": {
     "postinstall": "npm --prefix mockup install",
-    "dev": "npm --prefix mockup run dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:ui": "npm --prefix mockup run dev",
+    "agent": "node scripts/dev.mjs --agent",
     "build": "npm --prefix mockup run build",
     "start": "npm --prefix mockup run start",
     "typecheck": "npm --prefix mockup run typecheck"

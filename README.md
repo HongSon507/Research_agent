@@ -163,6 +163,24 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+### 5.3. Bật AI Agent thật (gpt-4o-mini)
+
+1. Copy `.env.example` thành `.env` ở thư mục gốc và điền `OPENAI_API_KEY`. File `.env` chỉ chứa key và model.
+2. Cài thư viện Python vào `.venv` như mục 5.2.
+3. Chạy `npm run dev` ở thư mục gốc: lệnh này bật cả UI (cổng 3000) lẫn agent (cổng 8000).
+
+Trang **AI Assistant** hiện nhãn **Agent thật · gpt-4o-mini** khi kết nối được agent. Nếu agent chưa chạy (chưa có `.venv`, hoặc chạy `npm run dev:ui`), trang tự chuyển sang **Chế độ mô phỏng** dùng engine giả lập trong trình duyệt.
+
+| Lệnh | Tác dụng |
+|---|---|
+| `npm run dev` | UI + agent |
+| `npm run dev:ui` | Chỉ UI (agent chạy chế độ mô phỏng) |
+| `npm run agent` | Chỉ agent, xem API tại `http://localhost:8000/docs` |
+
+Cấu hình agent (tool được bật, output format, kiểm tra câu trả lời, che PII, feedback) nằm ở `agent/agent_config.toml`. Chạy test agent: `cd agent` rồi `..\.venv\Scripts\python -m pytest`.
+
+Dữ liệu mẫu của agent (`agent/data/portfolio.json`) được xuất từ `mockup/src/mock/data.ts`. Sau khi sửa dữ liệu mẫu, chạy lại `node agent/scripts/export_mock_data.mjs`.
+
 ---
 
 ## 6. Giấy phép (License)

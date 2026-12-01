@@ -16,6 +16,8 @@ export interface AgentSourceRecord {
 export interface AgentResponsePayload {
   intent: "risk_summary" | "budget_analysis" | "insufficient_data" | "faculty_summary" | "general_overview";
   headline: string;
+  /** Câu trả lời bằng lời (tóm tắt chung), hiển thị trước phần chi tiết. Chỉ agent thật trả về. */
+  message?: string;
   insufficientData?: {
     missingItems: string[];
     explanation: string;

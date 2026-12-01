@@ -15,7 +15,9 @@ Intent = Literal[
     "budget_analysis",
     "faculty_summary",
     "project_detail",
+    "report_draft",
     "general_overview",
+    "small_talk",
     "insufficient_data",
     "out_of_scope",
 ]
@@ -60,6 +62,15 @@ class DraftReport(_Strict):
 class AgentAnswer(_Strict):
     intent: Intent
     headline: str
+    # Mặc định "" chỉ để dữ liệu cũ/fixture validate được; schema strict gửi OpenAI vẫn bắt buộc trường này.
+    message: str = Field(
+        default="",
+        description=(
+            "Câu trả lời bằng lời, 2-6 câu, luôn bắt buộc. Câu hỏi dữ liệu: tóm tắt kết quả đã truy xuất "
+            "(vd 'Tôi tìm thấy 4 đề tài cần chú ý: 2 đề tài có milestone chậm ≥30 ngày...'). "
+            "Lời chào / hỏi chung: chào lại, giới thiệu ngắn agent làm được gì và gợi ý 2-3 câu hỏi."
+        )
+    )
     findings: list[Finding]
     referenced_projects: list[ReferencedProject]
     sources: list[SourceRecord]
@@ -70,18 +81,8 @@ class AgentAnswer(_Strict):
     )
 
 
-class JudgeScores(_Strict):
-    groundedness: int = Field(description="1-5: mọi số liệu và sự kiện đều có trong dữ liệu tool")
-    citation: int = Field(description="1-5: có nguồn và đề tài liên quan để kiểm tra (FR-49)")
-    fact_vs_prediction: int = Field(description="1-5: tách bạch sự kiện và dự đoán có lý do (6.5)")
-    data_sufficiency: int = Field(description="1-5: báo thiếu dữ liệu đúng lúc, không bịa (FR-50)")
-    relevance: int = Field(description="1-5: trả lời đúng câu hỏi")
-
-
-class JudgeVerdict(_Strict):
-    scores: JudgeScores
-    issues: list[str] = Field(description="Các lỗi cụ thể cần sửa, rỗng nếu không có")
-    verdict: Literal["pass", "fail"]
+class TopicVerdict(_Strict):
+    label: Literal["in_scope", "small_talk", "out_of_scope"]
 
 
 def strict_json_schema(model: type[BaseModel]) -> dict[str, Any]:
@@ -93,17 +94,24 @@ def strict_json_schema(model: type[BaseModel]) -> dict[str, Any]:
     schema = copy.deepcopy(model.model_json_schema())
 
     def walk(node: Any) -> None:
-        if isinstance(node, dict):
-            node.pop("default", None)
-            node.pop("title", None)
-            if node.get("type") == "object" and "properties" in node:
-                node["additionalProperties"] = False
-                node["required"] = list(node["properties"].keys())
-            for value in node.values():
-                walk(value)
-        elif isinstance(node, list):
+        if isinstance(node, list):
             for item in node:
                 walk(item)
+            return
+        if not isinstance(node, dict):
+            return
+        # Chỉ xóa từ khóa schema; không đụng tới field trùng tên (vd. DraftReport.title).
+        node.pop("default", None)
+        node.pop("title", None)
+        if node.get("type") == "object" and "properties" in node:
+            node["additionalProperties"] = False
+            node["required"] = list(node["properties"].keys())
+        for key, value in node.items():
+            if key in ("properties", "$defs"):
+                for sub_schema in value.values():
+                    walk(sub_schema)
+            else:
+                walk(value)
 
     walk(schema)
     return schema

@@ -1,0 +1,55 @@
+# Cấu hình Rexcel Portfolio Agent.
+# API key và model nằm trong file .env ở thư mục gốc repo, không đặt ở đây.
+# Đường dẫn tương đối tính từ thư mục gốc repo.
+
+[agent]
+# 0 = ổn định, bám số liệu. Nên để thấp.
+temperature = 0.1
+# Số lượt gọi tool tối đa cho một câu hỏi
+max_tool_steps = 6
+
+[tools]
+# Tool chỉ-đọc được bật. Bỏ tên nào ra khỏi danh sách để tắt tool đó.
+enabled = [
+  "get_portfolio_overview",
+  "list_projects",
+  "get_project_detail",
+  "find_at_risk_projects",
+  "analyze_budget",
+]
+
+[output]
+# "json"     = chỉ trả JSON có cấu trúc (UI tự hiển thị)
+# "markdown" = JSON + thêm trường "markdown" dựng sẵn để hiển thị / xuất báo cáo
+format = "json"
+
+[feedback]
+# Câu trả lời luôn được kiểm tra bằng code (số liệu có nguồn, đúng quyền, tách sự kiện/dự đoán, không lộ PII).
+# Số lần agent tự sửa khi kiểm tra phát hiện lỗi (0 = không tự sửa)
+max_revisions = 1
+# Số góp ý 👎 gần nhất của người dùng đưa vào prompt như "bài học" (0 = tắt)
+inject_limit = 5
+# Nơi lưu traces.jsonl và feedback.jsonl
+dir = "agent/runtime"
+
+[pii]
+# Che email, số điện thoại, CCCD/CMND, số tài khoản trước khi gửi cho OpenAI
+mask = true
+# Che cả họ tên người bằng token [PERSON_n]
+mask_names = true
+# Đổi token về giá trị thật trong câu trả lời cho người dùng (họ đã có quyền xem)
+unmask_output = true
+
+[server]
+data_file = "agent/data/portfolio.json"
+cors_origins = ["http://localhost:3000"]
+
+[langsmith]
+# Bật gửi trace lên LangSmith (cần cài gói `langsmith` và điền LANGSMITH_API_KEY trong .env)
+enabled = false
+# Tên project hiển thị trên LangSmith UI (có thể ghi đè bằng LANGSMITH_PROJECT trong .env)
+project = "rexcel-portfolio-agent"
+# Tự động gửi đánh giá 👍/👎 của người dùng và điểm LLM-judge lên LangSmith Feedback
+sync_feedback = true
+# Nhãn gắn kèm mỗi lượt chạy để lọc trên LangSmith
+tags = ["rexcel", "phase-1"]

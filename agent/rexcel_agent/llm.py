@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 from dataclasses import dataclass
-from typing import Any, Protocol
+from typing import Any, Callable, Protocol
 
 import openai
 
@@ -53,12 +53,20 @@ class ChatLLM(Protocol):
         temperature: float,
         tools: list[dict[str, Any]] | None = None,
         response_schema: tuple[str, dict[str, Any]] | None = None,
+        tool_choice: str | None = None,
     ) -> LLMReply: ...
 
 
 class OpenAIChat:
-    def __init__(self, api_key: str, base_url: str | None = None, timeout: float = 60.0) -> None:
-        self._client = openai.OpenAI(api_key=api_key, base_url=base_url, timeout=timeout, max_retries=2)
+    def __init__(
+        self,
+        api_key: str,
+        base_url: str | None = None,
+        timeout: float = 60.0,
+        client_wrapper: Callable[[Any], Any] | None = None,
+    ) -> None:
+        raw_client = openai.OpenAI(api_key=api_key, base_url=base_url, timeout=timeout, max_retries=2)
+        self._client = client_wrapper(raw_client) if client_wrapper is not None else raw_client
 
     def complete(
         self,
@@ -68,11 +76,14 @@ class OpenAIChat:
         temperature: float,
         tools: list[dict[str, Any]] | None = None,
         response_schema: tuple[str, dict[str, Any]] | None = None,
+        tool_choice: str | None = None,
     ) -> LLMReply:
         kwargs: dict[str, Any] = {"model": model, "messages": messages, "temperature": temperature}
         if tools:
             kwargs["tools"] = tools
             kwargs["parallel_tool_calls"] = False  # strict tool schema yêu cầu tắt gọi song song
+            if tool_choice:
+                kwargs["tool_choice"] = tool_choice
         if response_schema:
             name, schema = response_schema
             kwargs["response_format"] = {

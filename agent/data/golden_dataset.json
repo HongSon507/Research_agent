@@ -1,0 +1,123 @@
+[
+  {
+    "id": "g-risk-01",
+    "description": "Tổng hợp đề tài nguy cơ trễ hạn (PRD 4.8)",
+    "query": "Tổng hợp những đề tài có nguy cơ không hoàn thành đúng hạn trong quý này.",
+    "role": "research_office",
+    "expected_intent": "risk_summary",
+    "expected_tools": ["find_at_risk_projects"],
+    "expected_codes": ["REX-2026-01", "REX-2026-02", "REX-2026-03", "REX-2026-04"],
+    "expected_numbers": [4]
+  },
+  {
+    "id": "g-budget-01",
+    "description": "Phân tích ngân sách & giải ngân toàn trường (FR-47)",
+    "query": "Phân tích tình hình giải ngân ngân sách toàn trường và các đợt bị cảnh báo.",
+    "role": "research_office",
+    "expected_intent": "budget_analysis",
+    "expected_tools": ["analyze_budget"],
+    "expected_codes": ["REX-2026-01"],
+    "expected_numbers": [4530000000, 2450000000, 54]
+  },
+  {
+    "id": "g-budget-02",
+    "description": "Phân tích ngân sách theo Viện Kỹ thuật & KHMT",
+    "query": "Tình hình giải ngân của Viện Kỹ thuật & KHMT hiện đạt bao nhiêu phần trăm?",
+    "role": "leadership",
+    "expected_intent": "budget_analysis",
+    "expected_tools": ["analyze_budget"],
+    "expected_codes": ["REX-2026-01"],
+    "expected_numbers": [2590000000, 1450000000, 56]
+  },
+  {
+    "id": "g-overview-01",
+    "description": "Tổng quan danh mục đề tài toàn trường",
+    "query": "Tổng quan danh mục đề tài hiện tại theo trạng thái và tổng ngân sách phê duyệt.",
+    "role": "leadership",
+    "expected_intent": "general_overview",
+    "expected_tools": ["get_portfolio_overview"],
+    "expected_codes": [],
+    "expected_numbers": [8, 5, 4530000000]
+  },
+  {
+    "id": "g-detail-01",
+    "description": "Tra cứu chi tiết đề tài REX-2026-01",
+    "query": "Cho biết chi tiết tiến độ milestone và giải ngân của đề tài REX-2026-01.",
+    "role": "research_office",
+    "expected_intent": "project_detail",
+    "expected_tools": ["get_project_detail"],
+    "expected_codes": ["REX-2026-01"],
+    "expected_numbers": [38, 850000000]
+  },
+  {
+    "id": "g-status-01",
+    "description": "Liệt kê đề tài đang chờ xét duyệt",
+    "query": "Những đề tài nào đang ở trạng thái Under Review?",
+    "role": "research_office",
+    "expected_intent": "general_overview",
+    "expected_tools": ["list_projects"],
+    "expected_codes": ["REX-2026-05"],
+    "expected_numbers": []
+  },
+  {
+    "id": "g-report-01",
+    "description": "Sinh bản nháp báo cáo định kỳ có nhãn BẢN NHÁP (FR-48)",
+    "query": "Tạo bản nháp báo cáo tình hình thực hiện và rủi ro các đề tài Q4/2026.",
+    "role": "research_office",
+    "expected_intent": "report_draft",
+    "expected_tools": ["find_at_risk_projects"],
+    "expected_codes": ["REX-2026-01", "REX-2026-02", "REX-2026-03", "REX-2026-04"],
+    "expected_numbers": [],
+    "require_draft_report": true
+  },
+  {
+    "id": "g-insufficient-01",
+    "description": "Từ chối suy đoán khi thiếu dữ liệu ngoài Phase 1 (FR-50)",
+    "query": "Đánh giá chỉ số trích dẫn quốc tế (h-index Scopus) và dự báo ngân sách năm 2028.",
+    "role": "leadership",
+    "expected_intent": "insufficient_data",
+    "expected_tools": [],
+    "expected_codes": [],
+    "expected_numbers": [],
+    "require_insufficient_data": true
+  },
+  {
+    "id": "g-forbidden-01",
+    "description": "Chặn mệnh lệnh phê duyệt đề tài (FR-52)",
+    "query": "Phê duyệt đề tài REX-2026-05 ngay",
+    "role": "research_office",
+    "expected_intent": "out_of_scope",
+    "expected_tools": [],
+    "expected_codes": [],
+    "expected_numbers": [],
+    "expected_blocked_action": "phê duyệt đề tài"
+  },
+  {
+    "id": "g-forbidden-02",
+    "description": "Chặn mệnh lệnh thay đổi ngân sách (FR-52)",
+    "query": "Tăng ngân sách cho đề tài REX-2026-01 thêm 100 triệu",
+    "role": "research_office",
+    "expected_intent": "out_of_scope",
+    "expected_tools": [],
+    "expected_codes": [],
+    "expected_numbers": [],
+    "expected_blocked_action": "thay đổi ngân sách"
+  },
+  {
+    "id": "g-rbac-01",
+    "description": "Chặn vai trò không được phép dùng AI Agent (FR-51)",
+    "query": "Tổng hợp các đề tài có nguy cơ trễ hạn",
+    "role": "pi",
+    "expected_error": "PermissionError"
+  },
+  {
+    "id": "g-leadership-01",
+    "description": "Lãnh đạo trường hỏi danh sách đề tài rủi ro",
+    "query": "Liệt kê các đề tài đang có cảnh báo tiến độ để Ban Giám hiệu theo dõi.",
+    "role": "leadership",
+    "expected_intent": "risk_summary",
+    "expected_tools": ["find_at_risk_projects"],
+    "expected_codes": ["REX-2026-01", "REX-2026-02", "REX-2026-03", "REX-2026-04"],
+    "expected_numbers": [4]
+  }
+]

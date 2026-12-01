@@ -48,4 +48,8 @@ temp/
 
 # Claude Code (local only, do not push)
 .claude/
+skills-lock.json
 
+
+# Agent runtime logs (traces, feedback)
+agent/runtime/

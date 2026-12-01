@@ -73,20 +73,22 @@ class FeedbackStore:
         return record
 
     def recent_lessons(self, limit: int) -> list[str]:
+        """Bài học cho prompt: các góp ý 👎 gần nhất của người dùng."""
         if limit <= 0:
             return []
         negatives = [f for f in self._read(self.feedback_file) if f.get("rating") == "down" and f.get("comment")]
-        return [f"- Câu hỏi \"{f.get('query_masked')}\": {f['comment']}" for f in negatives[-limit:]]
+        return [f"- Người dùng chê câu \"{f.get('query_masked')}\": {f['comment']}" for f in negatives[-limit:]]
 
     def stats(self) -> dict[str, Any]:
         feedback = self._read(self.feedback_file)
         traces = self._read(self.traces_file)
-        judged = [t for t in traces if t.get("judge")]
+        checked = [t for t in traces if t.get("judge")]
         return {
             "traces": len(traces),
             "feedback_up": sum(1 for f in feedback if f.get("rating") == "up"),
             "feedback_down": sum(1 for f in feedback if f.get("rating") == "down"),
-            "judge_pass_rate": (
-                round(sum(1 for t in judged if t["judge"].get("passed")) / len(judged), 3) if judged else None
+            "code_check_pass_rate": (
+                round(sum(1 for t in checked if t["judge"].get("passed")) / len(checked), 3) if checked else None
             ),
+            "guardrail_hits": sum(1 for t in traces if t.get("guardrail") and t.get("guardrail") != "intro"),
         }
