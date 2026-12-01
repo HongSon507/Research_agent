@@ -101,9 +101,9 @@ function LoginScreen() {
             <p className="mt-2.5 text-sm leading-relaxed text-[#68635A]">
               Phân tách rõ không gian làm việc cho{" "}
               <strong className="text-[#1B1916]">Research Office / Lãnh đạo</strong>{" "}
-              (Portfolio Dashboard & AI Agent) và{" "}
+              (Portfolio Dashboard &amp; AI Agent) và{" "}
               <strong className="text-[#1B1916]">Giảng viên / Thành viên</strong>{" "}
-              (Tìm nhóm, Matching & Hợp tác Giáo sư quốc tế).
+              (Tìm nhóm, Matching &amp; Hồ sơ học thuật công khai).
             </p>
           </div>
 
@@ -218,7 +218,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     isLoggedOut,
     projects,
     users,
-    internationalProfessors,
     switchRole,
     logout,
     toastMessage,
@@ -246,11 +245,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     ).length;
   }, [projects]);
 
-  const seekingCount = useMemo(() => {
+  const publicProfilesCount = useMemo(() => {
     return users.filter(
-      (u) =>
-        u.availabilityStatus === "seeking_team" ||
-        u.availabilityStatus === "open_global_collab"
+      (u) => u.active && u.availabilityStatus !== "busy"
     ).length;
   }, [users]);
 
@@ -292,10 +289,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       },
       {
         href: "/collaboration",
-        label: "Matching & Quốc tế",
+        label: "Hồ sơ & Matching",
         icon: Globe2,
         visible: currentRole !== "admin",
-        badge: seekingCount + internationalProfessors.length,
+        badge: publicProfilesCount,
         isAi: false,
       },
       {
@@ -328,8 +325,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [
     currentRole,
     atRiskCount,
-    seekingCount,
-    internationalProfessors.length,
+    publicProfilesCount,
     pendingApprovalsCount,
   ]);
 
@@ -434,7 +430,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               ? "Vai trò quản trị cấp trường: mở toàn bộ Portfolio Dashboard và AI Intelligence Agent."
               : currentRole === "admin"
               ? "Quản trị tài khoản, phân quyền RBAC và nhật ký thao tác."
-              : "Không gian nghiên cứu: cập nhật trạng thái tìm nhóm, Matching đề tài & kết nối Giáo sư quốc tế."}
+              : "Không gian nghiên cứu: quản lý đề tài/grant, cập nhật trạng thái tìm nhóm & hồ sơ công khai."}
           </p>
         </div>
       </div>

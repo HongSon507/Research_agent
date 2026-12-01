@@ -120,13 +120,13 @@ export default function AiAssistantPage() {
       setTurns((prev) =>
         prev.map((t) => (t.id === turnId ? { ...t, stepIndex: 2 } : t))
       );
-    }, 260);
+    }, 120);
 
     window.setTimeout(() => {
       setTurns((prev) =>
         prev.map((t) => (t.id === turnId ? { ...t, stepIndex: 3 } : t))
       );
-    }, 520);
+    }, 240);
 
     window.setTimeout(() => {
       const payload = runPortfolioAgent(trimmed, visibleProjects, currentRole);
@@ -137,7 +137,7 @@ export default function AiAssistantPage() {
             : t
         )
       );
-    }, 780);
+    }, 360);
   };
 
   const handleOpenReport = (title: string, markdown: string) => {

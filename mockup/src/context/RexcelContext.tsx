@@ -4,7 +4,6 @@ import React, { createContext, useCallback, useContext, useMemo, useState } from
 import {
   AVAILABILITY_META,
   INITIAL_COLLABORATION_REQUESTS,
-  INITIAL_INTERNATIONAL_PROFESSORS,
   INITIAL_PROJECTS,
   INITIAL_USERS,
   ROLE_META,
@@ -15,7 +14,6 @@ import {
   CollaborationRequest,
   DeliverableStatus,
   Disbursement,
-  InternationalProfessor,
   Milestone,
   ProjectDocument,
   Publication,
@@ -56,7 +54,6 @@ interface RexcelContextValue {
   projects: ResearchProject[];
   visibleProjects: ResearchProject[];
   users: User[];
-  internationalProfessors: InternationalProfessor[];
   collaborationRequests: CollaborationRequest[];
   toastMessage: string | null;
   clearToast: () => void;
@@ -68,7 +65,6 @@ interface RexcelContextValue {
   toggleProjectRecruiting: (projectId: string) => void;
   sendJoinProjectRequest: (projectId: string, roleTitle: string, message: string) => void;
   inviteMemberToProject: (userId: string, projectId: string, message: string) => void;
-  inviteInternationalProfessor: (profId: string, projectId: string, message: string) => void;
   createProject: (input: CreateProjectInput, submitNow: boolean) => ResearchProject;
   submitDraftProject: (projectId: string) => void;
   reviewProject: (
@@ -138,9 +134,6 @@ export function getVisibleProjectsForUser(
 export function RexcelProvider({ children }: { children: React.ReactNode }) {
   const [users, setUsers] = useState<User[]>(INITIAL_USERS);
   const [projects, setProjects] = useState<ResearchProject[]>(INITIAL_PROJECTS);
-  const [internationalProfessors] = useState<InternationalProfessor[]>(
-    INITIAL_INTERNATIONAL_PROFESSORS
-  );
   const [collaborationRequests, setCollaborationRequests] = useState<
     CollaborationRequest[]
   >(INITIAL_COLLABORATION_REQUESTS);
@@ -310,49 +303,6 @@ export function RexcelProvider({ children }: { children: React.ReactNode }) {
       notify(`Đã gửi lời mời tham gia nhóm tới ${targetUser.name}.`);
     },
     [users, projects, currentUser.name, makeAuditEntry, notify]
-  );
-
-  const inviteInternationalProfessor = useCallback(
-    (profId: string, projectId: string, message: string) => {
-      const prof = internationalProfessors.find((pr) => pr.id === profId);
-      const proj = projects.find((p) => p.id === projectId);
-      if (!prof) return;
-
-      const req: CollaborationRequest = {
-        id: `col-${Date.now()}`,
-        type: "invite_professor",
-        targetId: profId,
-        targetName: `${prof.name} (${prof.university})`,
-        projectCode: proj?.code,
-        senderName: currentUser.name,
-        message,
-        createdAt: nowTimestamp(),
-        status: "sent",
-      };
-      setCollaborationRequests((prev) => [req, ...prev]);
-
-      if (proj) {
-        setProjects((prev) =>
-          prev.map((p) =>
-            p.id === projectId
-              ? {
-                  ...p,
-                  openForInternationalCollab: true,
-                  auditLog: [
-                    makeAuditEntry(
-                      "Gửi đề xuất hợp tác quốc tế",
-                      `Kết nối ${prof.name} – ${prof.university} (${prof.fundingProgram}).`
-                    ),
-                    ...p.auditLog,
-                  ],
-                }
-              : p
-          )
-        );
-      }
-      notify(`Đã gửi đề xuất hợp tác quốc tế tới ${prof.name}.`);
-    },
-    [internationalProfessors, projects, currentUser.name, makeAuditEntry, notify]
   );
 
   const createProject = useCallback(
@@ -732,43 +682,75 @@ export function RexcelProvider({ children }: { children: React.ReactNode }) {
     [notify]
   );
 
+  const contextValue = useMemo<RexcelContextValue>(
+    () => ({
+      currentRole,
+      currentUser,
+      isLoggedOut,
+      projects,
+      visibleProjects,
+      users,
+      collaborationRequests,
+      toastMessage,
+      clearToast,
+      notify,
+      switchRole,
+      loginAs,
+      logout,
+      updateMyAvailability,
+      toggleProjectRecruiting,
+      sendJoinProjectRequest,
+      inviteMemberToProject,
+      createProject,
+      submitDraftProject,
+      reviewProject,
+      addMilestone,
+      updateMilestone,
+      addDisbursement,
+      updateDeliverable,
+      addPublication,
+      uploadDocument,
+      submitClosure,
+      reviewClosure,
+      updateUserRole,
+      toggleUserStatus,
+    }),
+    [
+      currentRole,
+      currentUser,
+      isLoggedOut,
+      projects,
+      visibleProjects,
+      users,
+      collaborationRequests,
+      toastMessage,
+      clearToast,
+      notify,
+      switchRole,
+      loginAs,
+      logout,
+      updateMyAvailability,
+      toggleProjectRecruiting,
+      sendJoinProjectRequest,
+      inviteMemberToProject,
+      createProject,
+      submitDraftProject,
+      reviewProject,
+      addMilestone,
+      updateMilestone,
+      addDisbursement,
+      updateDeliverable,
+      addPublication,
+      uploadDocument,
+      submitClosure,
+      reviewClosure,
+      updateUserRole,
+      toggleUserStatus,
+    ]
+  );
+
   return (
-    <RexcelContext.Provider
-      value={{
-        currentRole,
-        currentUser,
-        isLoggedOut,
-        projects,
-        visibleProjects,
-        users,
-        internationalProfessors,
-        collaborationRequests,
-        toastMessage,
-        clearToast,
-        notify,
-        switchRole,
-        loginAs,
-        logout,
-        updateMyAvailability,
-        toggleProjectRecruiting,
-        sendJoinProjectRequest,
-        inviteMemberToProject,
-        inviteInternationalProfessor,
-        createProject,
-        submitDraftProject,
-        reviewProject,
-        addMilestone,
-        updateMilestone,
-        addDisbursement,
-        updateDeliverable,
-        addPublication,
-        uploadDocument,
-        submitClosure,
-        reviewClosure,
-        updateUserRole,
-        toggleUserStatus,
-      }}
-    >
+    <RexcelContext.Provider value={contextValue}>
       {children}
     </RexcelContext.Provider>
   );

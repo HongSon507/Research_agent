@@ -147,7 +147,6 @@ export interface ResearchProject {
   recruitingMembers?: boolean;
   openPositions?: OpenPosition[];
   openForInternationalCollab?: boolean;
-  preferredPartnerCountries?: string[];
   milestones: Milestone[];
   disbursements: Disbursement[];
   deliverables: Deliverable[];
@@ -157,25 +156,9 @@ export interface ResearchProject {
   closureSubmission?: ClosureSubmission;
 }
 
-export interface InternationalProfessor {
-  id: string;
-  name: string;
-  title: string;
-  university: string;
-  country: string;
-  countryCode: string;
-  field: string;
-  researchTopics: string[];
-  collabStatus: "open_joint_grant" | "open_co_supervise" | "open_visiting";
-  fundingProgram: string;
-  hIndex: number;
-  matchScore: number;
-  summary: string;
-}
-
 export interface CollaborationRequest {
   id: string;
-  type: "join_project" | "invite_member" | "invite_professor";
+  type: "join_project" | "invite_member";
   targetId: string;
   targetName: string;
   projectCode?: string;

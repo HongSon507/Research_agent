@@ -6,7 +6,7 @@ import { AppShell } from "@/components/layout/AppShell";
 export const metadata: Metadata = {
   title: "Rexcel – Nền tảng Quản lý & Kết nối Nghiên cứu Khoa học",
   description:
-    "Nền tảng quản lý vòng đời đề tài nghiên cứu, Matching & Hợp tác Giáo sư quốc tế, và Research Portfolio Intelligence Agent.",
+    "Nền tảng quản lý vòng đời đề tài & grant nghiên cứu, công khai hồ sơ giảng viên – matching nhóm, và Research Portfolio Intelligence Agent.",
 };
 
 export default function RootLayout({

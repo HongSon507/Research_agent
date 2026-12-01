@@ -46,4 +46,6 @@ Thumbs.db
 tmp/
 temp/
 
+# Claude Code (local only, do not push)
 .claude/
+

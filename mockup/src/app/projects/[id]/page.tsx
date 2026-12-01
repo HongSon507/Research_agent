@@ -237,7 +237,7 @@ function ProjectDetailContent() {
               {project.openForInternationalCollab ? (
                 <span className="inline-flex items-center gap-1 rounded-full bg-[#F1EDFD] px-2.5 py-0.5 text-xs font-semibold text-[#6B4FD8]">
                   <Globe2 className="h-3 w-3" aria-hidden="true" />
-                  Mở hợp tác quốc tế
+                  Công khai kết nối quốc tế
                 </span>
               ) : null}
               <span className="text-xs text-[#68635A]">{project.faculty}</span>

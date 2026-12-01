@@ -4,12 +4,14 @@ import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   Compass,
+  FolderKanban,
   Globe2,
+  Mail,
   Plus,
   Send,
-  Sparkles,
   UserPlus,
   Users,
 } from "lucide-react";
@@ -37,7 +39,6 @@ export default function PersonalWorkspacePage() {
     projects,
     visibleProjects,
     users,
-    internationalProfessors,
     collaborationRequests,
     updateMyAvailability,
     toggleProjectRecruiting,
@@ -90,11 +91,6 @@ export default function PersonalWorkspacePage() {
     return list.slice(0, 4);
   }, [visibleProjects, currentUser.name, isMember]);
 
-  const topProfessors = useMemo(
-    () => internationalProfessors.slice(0, 2),
-    [internationalProfessors]
-  );
-
   return (
     <div className="space-y-6">
       {/* Page Header */}
@@ -108,7 +104,7 @@ export default function PersonalWorkspacePage() {
             Xin chào, {currentUser.name}
           </h1>
           <p className="mt-1 text-sm text-[#68635A]">
-            Bật trạng thái kết nối để tìm nhóm, tuyển thành viên hoặc mở hợp tác với Giáo sư quốc tế.
+            Cập nhật trạng thái tìm nhóm, tuyển thành viên và thông tin hiển thị công khai để đối tác &amp; giáo sư quốc tế xem và kết nối.
           </p>
         </div>
 
@@ -118,7 +114,7 @@ export default function PersonalWorkspacePage() {
             className="inline-flex items-center gap-2 rounded-xl bg-[#6B4FD8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#5B3FC8]"
           >
             <Globe2 className="h-4 w-4" aria-hidden="true" />
-            Khám phá Matching & Quốc tế
+            Hồ sơ công khai &amp; Matching
           </Link>
           {isPi ? (
             <Link
@@ -481,74 +477,103 @@ export default function PersonalWorkspacePage() {
           </section>
         </div>
 
-        {/* Right Column: International Professors & Collaboration Feed */}
+        {/* Right Column: Public Profile Showcase Preview & Collaboration Feed */}
         <div className="space-y-6 lg:col-span-5">
           <section className="rexcel-card overflow-hidden">
             <div className="bg-[#1B1916] px-5 py-4 text-white">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#C8BAFA]">
                   <Globe2 className="h-4 w-4" aria-hidden="true" />
-                  MẠNG LƯỚI HỌC THUẬT TOÀN CẦU
+                  CỔNG THÔNG TIN CÔNG KHAI · PUBLIC PROFILE
                 </div>
-                <span className="rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold">
-                  {internationalProfessors.length} Giáo sư sẵn sàng
+                <span
+                  className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
+                    currentUser.availabilityStatus !== "busy"
+                      ? "bg-[#1D6B43] text-white"
+                      : "bg-white/15 text-white/80"
+                  }`}
+                >
+                  {currentUser.availabilityStatus !== "busy"
+                    ? "Đang hiển thị công khai"
+                    : "Đang tạm ẩn"}
                 </span>
               </div>
               <h2 className="font-display mt-1.5 text-base font-bold">
-                Cơ hội hợp tác Giáo sư quốc tế
+                Hiển thị dành cho khách &amp; Giáo sư quốc tế
               </h2>
               <p className="mt-0.5 text-xs text-white/75">
-                Kết nối đồng tác giả tạp chí Q1, đồng hướng dẫn & nộp Joint Grant quốc tế.
+                Thông tin học thuật, hướng nghiên cứu và grant của bạn được công khai để đối tác quốc tế xem và chủ động liên hệ.
               </p>
             </div>
 
-            <div className="space-y-3 p-5">
-              {topProfessors.map((prof) => (
-                <div
-                  key={prof.id}
-                  className="rounded-xl border border-[#E7DFD2] bg-[#F7F4EE] p-4"
-                >
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <span className="rounded bg-[#1B1916] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                          {prof.countryCode}
-                        </span>
-                        <span className="text-sm font-bold text-[#1B1916]">
-                          {prof.name}
-                        </span>
-                      </div>
-                      <div className="mt-0.5 text-xs font-medium text-[#6B4FD8]">
-                        {prof.university}
-                      </div>
+            <div className="space-y-4 p-5">
+              <div className="rounded-xl border border-[#E7DFD2] bg-[#F7F4EE] p-4">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <div className="font-display text-sm font-bold text-[#1B1916]">
+                      {currentUser.name}
                     </div>
-                    <span className="rounded-full bg-[#F1EDFD] px-2 py-0.5 text-[11px] font-bold text-[#6B4FD8] tabular-nums">
-                      {prof.matchScore}% match
-                    </span>
+                    <div className="mt-0.5 text-xs text-[#68635A]">
+                      {currentUser.title} · {currentUser.faculty}
+                    </div>
                   </div>
-                  <p className="mt-2 text-xs leading-relaxed text-[#68635A]">
-                    {prof.summary}
-                  </p>
-                  <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#E7DFD2] pt-2.5 text-[11px]">
-                    <span className="font-semibold text-[#1D6B43]">
-                      {prof.fundingProgram}
-                    </span>
-                    <Link
-                      href="/collaboration?tab=professors"
-                      className="font-bold text-[#6B4FD8] hover:underline"
-                    >
-                      Kết nối →
-                    </Link>
-                  </div>
+                  <AvailabilityBadge status={currentUser.availabilityStatus} />
                 </div>
-              ))}
+
+                <div className="mt-3 flex items-center gap-2 text-xs text-[#1B1916]">
+                  <Mail className="h-3.5 w-3.5 text-[#6B4FD8]" aria-hidden="true" />
+                  <span className="font-medium">{currentUser.email}</span>
+                </div>
+
+                {currentUser.researchInterests.length > 0 ? (
+                  <div className="mt-3">
+                    <div className="flex items-center gap-1.5 text-[11px] font-bold text-[#68635A]">
+                      <BookOpen className="h-3 w-3 text-[#6B4FD8]" aria-hidden="true" />
+                      Hướng nghiên cứu công khai
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {currentUser.researchInterests.map((interest) => (
+                        <span
+                          key={interest}
+                          className="rounded-md border border-[#D5C9FA] bg-[#F1EDFD] px-2 py-0.5 text-[11px] font-medium text-[#6B4FD8]"
+                        >
+                          {interest}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="mt-3.5 flex flex-wrap items-center gap-4 border-t border-[#E7DFD2] pt-3 text-xs text-[#68635A] tabular-nums">
+                  <span>
+                    <FolderKanban
+                      className="mr-1 inline h-3.5 w-3.5 text-[#1B1916]"
+                      aria-hidden="true"
+                    />
+                    Grant / Đề tài:{" "}
+                    <strong className="text-[#1B1916]">
+                      {visibleProjects.length}
+                    </strong>
+                  </span>
+                  <span>
+                    <Users
+                      className="mr-1 inline h-3.5 w-3.5 text-[#1B1916]"
+                      aria-hidden="true"
+                    />
+                    Công bố:{" "}
+                    <strong className="text-[#1B1916]">
+                      {currentUser.publicationsCount ?? 0}
+                    </strong>
+                  </span>
+                </div>
+              </div>
 
               <Link
-                href="/collaboration?tab=professors"
+                href="/collaboration?tab=talent"
                 className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#E7DFD2] bg-white px-4 py-2.5 text-xs font-bold text-[#1B1916] transition-colors hover:border-[#6B4FD8] hover:text-[#6B4FD8]"
               >
-                <Sparkles className="h-3.5 w-3.5 text-[#6B4FD8]" aria-hidden="true" />
-                Xem toàn bộ Giáo sư quốc tế
+                <Globe2 className="h-3.5 w-3.5 text-[#6B4FD8]" aria-hidden="true" />
+                Xem danh bạ Hồ sơ công khai
               </Link>
             </div>
           </section>

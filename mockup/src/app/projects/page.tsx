@@ -118,7 +118,7 @@ function ProjectsContent() {
             Danh sách đề tài nghiên cứu
           </h1>
           <p className="mt-1 text-sm text-[#68635A]">
-            Quản lý hồ sơ đề tài, tiến độ thực hiện và nhu cầu tuyển thành viên / hợp tác quốc tế.
+            Quản lý hồ sơ đề tài, tiến độ thực hiện grant và trạng thái tuyển thành viên / công khai kết nối.
           </p>
         </div>
 
@@ -276,7 +276,7 @@ function ProjectsContent() {
                           {p.openForInternationalCollab ? (
                             <span className="inline-flex items-center gap-1 rounded-full bg-[#F1EDFD] px-2 py-0.5 text-[11px] font-semibold text-[#6B4FD8]">
                               <Globe2 className="h-3 w-3" aria-hidden="true" />
-                              Hợp tác quốc tế
+                              Công khai kết nối quốc tế
                             </span>
                           ) : null}
                           {hasAlert ? (

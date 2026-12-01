@@ -1,7 +1,6 @@
 import {
   AvailabilityStatus,
   CollaborationRequest,
-  InternationalProfessor,
   ResearchProject,
   Role,
   User,
@@ -34,7 +33,7 @@ export const ROLE_META: Record<
   pi: {
     label: "Giảng viên / Chủ nhiệm (PI)",
     shortLabel: "Giảng viên (PI)",
-    description: "Quản lý đề tài, tuyển thành viên và kết nối Giáo sư quốc tế",
+    description: "Quản lý đề tài/grant, tuyển thành viên và công khai hồ sơ kết nối nghiên cứu",
     color: "#C9821F",
     bgSoft: "#FDF3E3",
   },
@@ -85,9 +84,9 @@ export const AVAILABILITY_META: Record<
     pulse: true,
   },
   open_global_collab: {
-    label: "Mở hợp tác quốc tế",
-    shortLabel: "Mở hợp tác quốc tế",
-    description: "Tìm kiếm đồng tác giả hoặc đối tác Giáo sư nước ngoài nộp Joint Grant",
+    label: "Sẵn sàng kết nối quốc tế",
+    shortLabel: "Mở kết nối quốc tế",
+    description: "Hiển thị công khai hồ sơ & hướng nghiên cứu để đối tác, Giáo sư quốc tế xem và liên hệ",
     color: "#6B4FD8",
     bgSoft: "#F1EDFD",
     borderColor: "#D5C9FA",
@@ -197,7 +196,7 @@ export const INITIAL_USERS: User[] = [
     role: "pi",
     active: true,
     availabilityStatus: "open_global_collab",
-    availabilityNote: "Tìm Giáo sư đồng hướng dẫn & nộp Horizon Europe về vật liệu sinh học",
+    availabilityNote: "Công khai hồ sơ nghiên cứu vật liệu sinh học, sẵn sàng kết nối hợp tác & đồng tài trợ Horizon Europe",
     skills: ["Biomaterials", "Nano Drug Delivery", "HPLC", "Microplastics Assay"],
     researchInterests: ["Màng lọc sinh học", "Hệ dẫn thuốc nano", "An toàn sinh học"],
     bio: "Nghiên cứu vật liệu sinh học và công nghệ dược phẩm hướng đích.",
@@ -300,7 +299,6 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
     status: "In Progress",
     recruitingMembers: true,
     openForInternationalCollab: true,
-    preferredPartnerCountries: ["Hoa Kỳ", "Singapore", "Nhật Bản"],
     openPositions: [
       {
         id: "pos-01-1",
@@ -468,7 +466,6 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
     status: "In Progress",
     recruitingMembers: true,
     openForInternationalCollab: true,
-    preferredPartnerCountries: ["Thụy Sĩ", "Vương quốc Anh", "Singapore"],
     openPositions: [
       {
         id: "pos-02-1",
@@ -718,7 +715,6 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
     status: "In Progress",
     recruitingMembers: false,
     openForInternationalCollab: true,
-    preferredPartnerCountries: ["Nhật Bản", "Pháp"],
     milestones: [
       {
         id: "m-04-1",
@@ -825,7 +821,6 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
     status: "Under Review",
     recruitingMembers: true,
     openForInternationalCollab: true,
-    preferredPartnerCountries: ["Vương quốc Anh", "Hoa Kỳ"],
     openPositions: [
       {
         id: "pos-05-1",
@@ -913,7 +908,6 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
     status: "Draft",
     recruitingMembers: true,
     openForInternationalCollab: true,
-    preferredPartnerCountries: ["Thụy Sĩ", "Nhật Bản"],
     openPositions: [
       {
         id: "pos-06-1",
@@ -1203,114 +1197,15 @@ export const INITIAL_PROJECTS: ResearchProject[] = [
   },
 ];
 
-export const INITIAL_INTERNATIONAL_PROFESSORS: InternationalProfessor[] = [
-  {
-    id: "prof-mit-1",
-    name: "Prof. Elena Vance, Ph.D.",
-    title: "Professor of Clinical AI",
-    university: "Massachusetts Institute of Technology (MIT CSAIL)",
-    country: "Hoa Kỳ",
-    countryCode: "US",
-    field: "Trí tuệ nhân tạo & Y tế số",
-    researchTopics: ["Point-of-Care Ultrasound AI", "Federated Medical Imaging", "Edge ML"],
-    collabStatus: "open_joint_grant",
-    fundingProgram: "NIH-Fogarty Global Health Joint Grant 2027",
-    hIndex: 54,
-    matchScore: 96,
-    summary:
-      "Tìm nhóm nghiên cứu Đông Nam Á có tập dữ liệu siêu âm lâm sàng để đồng thử nghiệm đa trung tâm và đồng hướng dẫn nghiên cứu sinh.",
-  },
-  {
-    id: "prof-eth-1",
-    name: "Prof. Lukas Meyer",
-    title: "Chair of Sustainable Energy Grids",
-    university: "ETH Zürich",
-    country: "Thụy Sĩ",
-    countryCode: "CH",
-    field: "Năng lượng tái tạo & Dữ liệu lớn",
-    researchTopics: ["Urban Solar Forecasting", "Community Microgrids", "Time-Series AI"],
-    collabStatus: "open_joint_grant",
-    fundingProgram: "Swiss-ASEAN Bilateral Research Seed Fund",
-    hIndex: 47,
-    matchScore: 93,
-    summary:
-      "Sẵn sàng chia sẻ bộ mô phỏng lưới điện phân tán và đồng tài trợ trao đổi nghiên cứu viên ngắn hạn 3–6 tháng tại Zurich.",
-  },
-  {
-    id: "prof-oxf-1",
-    name: "Prof. Priya Nair",
-    title: "Professor of Learning Sciences",
-    university: "University of Oxford",
-    country: "Vương quốc Anh",
-    countryCode: "UK",
-    field: "Công nghệ Giáo dục",
-    researchTopics: ["Socratic AI Tutors", "Self-Regulated Learning", "EdTech Ethics"],
-    collabStatus: "open_co_supervise",
-    fundingProgram: "British Council Going Global Partnerships",
-    hIndex: 39,
-    matchScore: 91,
-    summary:
-      "Quan tâm nghiên cứu đối chứng về gia sư AI tại các trường đại học châu Á, hỗ trợ đồng tác giả tạp chí Q1 và khung đánh giá IRB.",
-  },
-  {
-    id: "prof-nus-1",
-    name: "Prof. Tan Wei Ming",
-    title: "Director, Membrane Science Lab",
-    university: "National University of Singapore (NUS)",
-    country: "Singapore",
-    countryCode: "SG",
-    field: "Khoa học Vật liệu & Môi trường",
-    researchTopics: ["Biopolymer Membranes", "Microplastics Filtration", "Water Security"],
-    collabStatus: "open_joint_grant",
-    fundingProgram: "ASEAN–Singapore Green Innovation Fund",
-    hIndex: 61,
-    matchScore: 94,
-    summary:
-      "Tìm đối tác có nguyên liệu màng lọc cellulose-chitosan để kiểm chuẩn chung trên hệ thống thử nghiệm pilot công suất 500L/ngày.",
-  },
-  {
-    id: "prof-utokyo-1",
-    name: "Prof. Kenji Takahashi",
-    title: "Professor of Smart Sensing Systems",
-    university: "The University of Tokyo",
-    country: "Nhật Bản",
-    countryCode: "JP",
-    field: "IoT & Đô thị thông minh",
-    researchTopics: ["LoRaWAN Environmental Grids", "Ultra-Low-Power Sensors", "Campus Digital Twin"],
-    collabStatus: "open_visiting",
-    fundingProgram: "JST SATREPS / Sakura Science Exchange",
-    hIndex: 44,
-    matchScore: 89,
-    summary:
-      "Hỗ trợ hiệu chuẩn cảm biến PM2.5 chuẩn phòng thí nghiệm Nhật Bản và tiếp nhận thành viên nhóm sang thực tập nghiên cứu.",
-  },
-  {
-    id: "prof-sorb-1",
-    name: "Prof. Claire Moreau",
-    title: "Directrice de Recherche",
-    university: "Sorbonne Université",
-    country: "Pháp",
-    countryCode: "FR",
-    field: "Dược học & Công nghệ Nano",
-    researchTopics: ["Polymeric Nanocarriers", "Bioavailability Assay", "Green Extraction"],
-    collabStatus: "open_co_supervise",
-    fundingProgram: "Hubert Curien Lotus Partnership (PHC)",
-    hIndex: 37,
-    matchScore: 88,
-    summary:
-      "Đồng hướng dẫn nghiên cứu sinh và hỗ trợ phân tích phổ động học giải phóng thuốc in-vitro cho các hệ nano thảo dược.",
-  },
-];
-
 export const INITIAL_COLLABORATION_REQUESTS: CollaborationRequest[] = [
   {
     id: "col-1",
-    type: "invite_professor",
-    targetId: "prof-mit-1",
-    targetName: "Prof. Elena Vance (MIT CSAIL)",
+    type: "invite_member",
+    targetId: "u-mem-2",
+    targetName: "TS. Hoàng Bảo Ngọc",
     projectCode: "REX-2026-01",
     senderName: "PGS.TS. Trần Quốc Bảo",
-    message: "Đề xuất chia sẻ 2.500 ca siêu âm tim đã ẩn danh để cùng nộp NIH-Fogarty Joint Grant 2027.",
+    message: "Mời TS. Hoàng Bảo Ngọc tham gia nhóm xử lý dữ liệu y sinh lâm sàng cho đề tài REX-2026-01.",
     createdAt: "2026-11-26 10:15",
     status: "sent",
   },

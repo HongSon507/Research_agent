@@ -7,7 +7,7 @@
 
 Bên cạnh quản trị vòng đời dự án, Rexcel tích hợp:
 - **Research Portfolio Intelligence Agent (AI Agent):** Hỗ trợ **Research Office** và **Ban Giám hiệu / Lãnh đạo trường** truy vấn danh mục nhiều đề tài bằng ngôn ngữ tự nhiên, phát hiện sớm rủi ro trễ hạn và tạo bản nháp báo cáo định kỳ.
-- **Không gian Matching & Hợp tác Giáo sư Quốc tế:** Cho phép **Giảng viên (PI)** và **Thành viên / Nghiên cứu viên** bật trạng thái **"Đang tìm nhóm"** / **"Đang tuyển thành viên"**, ứng tuyển vào đề tài phù hợp và kết nối đồng hướng dẫn / nộp Joint Grant với các Giáo sư quốc tế.
+- **Hồ sơ Giảng viên công khai & Matching nhóm nghiên cứu:** Công khai thông tin học thuật, hướng nghiên cứu, đề tài/grant và liên hệ của Giảng viên/Nghiên cứu viên để Giáo sư & đối tác quốc tế dễ dàng tìm hiểu kết nối; đồng thời cho phép **Giảng viên (PI)** và **Thành viên** bật trạng thái **"Đang tìm nhóm"** / **"Đang tuyển thành viên"** và ứng tuyển vào đề tài phù hợp.
 
 ![Rexcel Pipeline Phase 1](docs/flows/rexcel-pipeline-prd.png)
 
@@ -47,7 +47,7 @@ Draft (Tạo đề tài) ──► Submitted / Under Review (Gửi & xét duyệ
 |---|---|
 | **Research Office** | Truy cập **Portfolio Dashboard** toàn trường, **AI Assistant**, **Hàng chờ xét duyệt & nghiệm thu**, giám sát ngân sách và tiến độ tất cả đề tài. |
 | **Lãnh đạo trường** | Truy cập **Portfolio Dashboard** để xem chỉ số chiến lược, hiệu quả giải ngân theo Khoa/Viện và sử dụng **AI Assistant** để hỏi đáp tổng quan. |
-| **Giảng viên / Chủ nhiệm (PI)** | Làm việc tại **Không gian cá nhân (`/workspace`)**: tạo và quản lý đề tài, bật trạng thái **"Đang tuyển thành viên"** / **"Mở hợp tác quốc tế"**, mời ứng viên vào nhóm và gửi đề xuất hợp tác tới Giáo sư nước ngoài. *(Không truy cập Dashboard/AI cấp trường)*. |
+| **Giảng viên / Chủ nhiệm (PI)** | Làm việc tại **Không gian cá nhân (`/workspace`)**: tạo và quản lý đề tài/grant, bật trạng thái **"Đang tuyển thành viên"** / **"Mở kết nối quốc tế"**, mời ứng viên vào nhóm và công khai hồ sơ nghiên cứu & grant để đối tác quốc tế xem và liên hệ. *(Không truy cập Dashboard/AI cấp trường)*. |
 | **Thành viên / Nghiên cứu viên** | Làm việc tại **Không gian cá nhân (`/workspace`)**: bật trạng thái **"Đang tìm nhóm"**, ứng tuyển các đề tài đang mở tuyển trên trang **Matching**, cập nhật tiến độ milestone và tải tài liệu minh chứng. |
 | **Admin** | Quản lý tài khoản người dùng, gán vai trò RBAC và giám sát nhật ký thao tác hệ thống (Audit Log). |
 
@@ -78,11 +78,11 @@ AI Agent được thiết kế dành riêng cho **Research Office** và **Lãnh 
 
 ---
 
-## 3. Kết quả nhận được & Kết nối Hợp tác Quốc tế
+## 3. Kết quả nhận được & Hồ sơ công khai kết nối nghiên cứu
 
-- **Portfolio Dashboard & Cảnh báo sớm:** Giúp Research Office và Ban Giám hiệu nắm bắt tức thì số lượng đề tài theo trạng thái, tỷ lệ giải ngân và danh sách cảnh báo ưu tiên cao.
-- **Matching Thành viên & Đề tài (`/collaboration`):** Hiển thị trực quan trạng thái **`Đang tìm nhóm`** (kèm chấm tín hiệu hoạt động), kỹ năng chuyên môn, mức độ phù hợp (`% match`) và vị trí các đề tài đang mở tuyển.
-- **Mạng lưới Giáo sư Quốc tế (`/collaboration?tab=professors`):** Kết nối trực tiếp các đề tài trong trường với các Giáo sư từ **MIT CSAIL**, **ETH Zürich**, **University of Oxford**, **NUS**, **The University of Tokyo** và **Sorbonne Université** theo các chương trình đồng tài trợ (*Joint Grant*), đồng hướng dẫn (*Co-supervise*) và trao đổi học giả (*Visiting Scholar*).
+- **Portfolio Dashboard & Cảnh báo sớm:** Giúp Research Office và Ban Giám hiệu nắm bắt tức thì số lượng đề tài/grant theo trạng thái, tỷ lệ giải ngân và danh sách cảnh báo ưu tiên cao.
+- **Matching Thành viên & Đề tài (`/collaboration`):** Hiển thị trực quan các đề tài/grant đang tuyển, trạng thái **`Đang tìm nhóm`** / **`Đang tuyển thành viên`** (kèm chấm tín hiệu hoạt động) và kỹ năng chuyên môn để ghép nhóm nghiên cứu nội bộ.
+- **Hồ sơ Giảng viên & Grant công khai (`/collaboration?tab=talent`):** Hiển thị công khai hồ sơ học thuật, hướng nghiên cứu, số grant đang chủ trì/tham gia, công bố khoa học và email liên hệ trực tiếp để các Giáo sư & đối tác quốc tế chủ động xem thông tin và kết nối.
 
 ---
 
@@ -97,11 +97,11 @@ AI Agent được thiết kế dành riêng cho **Research Office** và **Lãnh 
 ### Cấu trúc thư mục chính
 ```text
 Research_mana/
-├── src/
+├── mockup/src/
 │   ├── app/
 │   │   ├── page.tsx                 # Portfolio Dashboard (Research Office & Lãnh đạo)
-│   │   ├── workspace/page.tsx       # Không gian cá nhân & Trạng thái tìm nhóm (PI & Thành viên)
-│   │   ├── collaboration/page.tsx   # Matching đề tài, Thành viên tìm nhóm & Giáo sư quốc tế
+│   │   ├── workspace/page.tsx       # Không gian cá nhân, Trạng thái tìm nhóm & Xem trước hồ sơ công khai
+│   │   ├── collaboration/page.tsx   # Đề tài đang tuyển & Hồ sơ Giảng viên/Thành viên công khai
 │   │   ├── projects/page.tsx        # Danh sách đề tài & Modal tạo đề tài mới
 │   │   ├── projects/[id]/page.tsx   # Chi tiết đề tài (6 Tabs: Tổng quan, Milestones, Ngân sách...)
 │   │   ├── approvals/page.tsx       # Hàng chờ xét duyệt đề tài & Nghiệm thu tổng kết
@@ -112,13 +112,12 @@ Research_mana/
 │   │   └── ui/                      # NativeDialog, StatusBadge, AvailabilityBadge, UserAvatar
 │   ├── context/RexcelContext.tsx    # State tương tác toàn cục, RBAC & Audit Log tự động
 │   ├── lib/aiAgentEngine.ts         # Động cơ truy vấn & tính toán số liệu thật cho AI Agent
-│   ├── mock/data.ts                 # Dữ liệu mẫu: 8 đề tài, 11 người dùng, 6 Giáo sư quốc tế
+│   ├── mock/data.ts                 # Dữ liệu mẫu: 8 đề tài/grant và 11 hồ sơ người dùng
 │   └── types/rexcel.ts              # Định nghĩa TypeScript interfaces
 ├── docs/
 │   ├── PRD.md                       # Tài liệu đặc tả yêu cầu sản phẩm (PRD v1.0)
 │   ├── SCREENS.md                   # Danh sách màn hình & ánh xạ Functional Requirements
 │   └── flows/                       # Sơ đồ Pipeline & User Flows
-├── CLAUDE.md                        # Quy chuẩn thiết kế, bảng màu & nguyên tắc hệ thống
 ├── requirements.txt                 # Thư viện Python cho môi trường .venv
 └── LICENSE                          # Giấy phép MIT
 ```
@@ -141,7 +140,7 @@ npm run dev
 
 Mở trình duyệt tại địa chỉ **`http://localhost:3000`**. Sử dụng thanh **Chuyển vai trò demo** ở góc trên bên phải để trải nghiệm từng góc nhìn:
 - **Research Office / Lãnh đạo trường:** Xem *Portfolio Dashboard*, *Hàng chờ xét duyệt* và *AI Assistant*.
-- **Giảng viên (PI) / Thành viên:** Xem *Không gian cá nhân*, đổi trạng thái *Đang tìm nhóm / Đang tuyển thành viên* và kết nối trên trang *Matching & Quốc tế*.
+- **Giảng viên (PI) / Thành viên:** Xem *Không gian cá nhân*, đổi trạng thái *Đang tìm nhóm / Đang tuyển thành viên / Mở kết nối quốc tế* và xem hồ sơ công khai trên trang *Hồ sơ & Matching*.
 - **Admin:** Quản lý tài khoản và phân quyền tại *Quản lý người dùng*.
 
 Kiểm tra kiểu dữ liệu và bản build production:
